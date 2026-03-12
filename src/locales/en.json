@@ -1,0 +1,340 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "showing": "Showing",
+    "of": "of",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "nav": {
+    "home": "Home",
+    "tasks": "Tasks",
+    "lawyers": "Lawyers",
+    "library": "Library",
+    "services": "Services",
+    "login": "Login",
+    "logout": "Logout",
+    "register": "Join Now",
+    "profile": "Profile",
+    "settings": "Settings",
+    "features": "Features",
+    "howItWorks": "How It Works",
+    "trust": "Trust & Safety"
+  },
+  "home": {
+    "title": "Egyptian Lawyers Network",
+    "subtitle": "The premier platform connecting Egyptian lawyers and facilitating legal task execution quickly and securely",
+    "heroTitle": "Connect Your Legal Requests",
+    "heroTitleHighlight": " with Trusted Lawyers",
+    "heroTitleEnd": "Across All Egyptian Courts",
+    "heroDescription": "A platform bringing Egyptian lawyers together to execute legal tasks quickly and safely. Search for lawyers by governorate and court, and get transparent price quotes.",
+    "registerAsLawyer": "Register as a Lawyer",
+    "browseTasks": "Browse Tasks",
+    "stats": {
+      "lawyers": "Verified Lawyer",
+      "tasks": "Completed Task",
+      "governorates": "Governorate"
+    },
+    "features": {
+      "title": "Organized Task System Instead of Random Posts",
+      "subtitle": "Each request has a clear and specific form for easy execution",
+      "location": {
+        "title": "Location Selection",
+        "description": "Governorate + Court/Prosecution",
+        "detail": "Specify the governorate and court precisely to connect with lawyers in the same location"
+      },
+      "taskType": {
+        "title": "Task Type",
+        "description": "Submit memo / Extract certificate / Follow announcement...",
+        "detail": "Choose the task type from a defined list for easy execution and mutual understanding"
+      },
+      "deadline": {
+        "title": "Set Deadline",
+        "description": "Before specific date / Urgent",
+        "detail": "Set the final deadline for task execution to ensure commitment and timely delivery"
+      },
+      "documents": {
+        "title": "Upload Documents",
+        "description": "Photos/Attached files",
+        "detail": "Upload all necessary documents and files with the request to facilitate execution"
+      },
+      "budget": {
+        "title": "Financial Consideration",
+        "description": "Specific number or \"Open for negotiation\"",
+        "detail": "Set your budget or leave it open for negotiation with lawyers"
+      },
+      "delivery": {
+        "title": "Delivery Method",
+        "description": "PDF photo + Receipt/Issue number",
+        "detail": "Specify how you want to receive the work for successful task completion"
+      }
+    },
+    "howItWorks": {
+      "title": "How Does the System Work?",
+      "subtitle": "Simple steps to get legal assistance",
+      "step1": {
+        "title": "Create a Clear Task Request",
+        "description": "Specify location, task type, deadline, documents, budget, and delivery method"
+      },
+      "step2": {
+        "title": "Receive Bids from Verified Lawyers",
+        "description": "Interested lawyers will send their bids with price, execution time, and notes"
+      },
+      "step3": {
+        "title": "Choose the Best Bid",
+        "description": "Review bids and choose the appropriate lawyer based on price, rating, and experience"
+      },
+      "step4": {
+        "title": "Communicate Within the Task",
+        "description": "Use secure chat within the task for communication, file sharing, and progress tracking"
+      },
+      "step5": {
+        "title": "Receive Work and Rate the Lawyer",
+        "description": "Upon task completion, receive the work and rate the lawyer to build a trusted reputation"
+      }
+    },
+    "trust": {
+      "title": "Strong Trust System",
+      "subtitle": "We guarantee you a safe and reliable experience",
+      "lawyerVerification": {
+        "title": "Lawyer Verification",
+        "description": "Registration number + ID card with manual verification for professional identity"
+      },
+      "rating": {
+        "title": "Rating System",
+        "description": "Comprehensive rating after each task (commitment / speed / accuracy)"
+      },
+      "badges": {
+        "title": "Achievement Badges",
+        "description": "\"50+ tasks completed\" / \"Fast responder\" / \"Upper Egypt courts\""
+      },
+      "reports": {
+        "title": "Reports & Ban",
+        "description": "Effective reporting system and monitoring of suspicious words"
+      }
+    },
+    "lawyerFeatures": {
+      "title": "Stable Service Market for Lawyers",
+      "subtitle": "Create a professional page for your legal services",
+      "courts": {
+        "title": "Governorates & Courts",
+        "description": "Specify the governorates you work in and courts you know precisely"
+      },
+      "services": {
+        "title": "Services Offered",
+        "description": "Execution follow-up, document extraction, family cases, and more"
+      },
+      "reviews": {
+        "title": "Reviews & Reputation",
+        "description": "Completed tasks count + commitment rate + client reviews"
+      },
+      "availability": {
+        "title": "Available Times",
+        "description": "Specify your available times for easy communication (optional)"
+      }
+    },
+    "cta": {
+      "title": "Join the Egyptian Lawyers Network Today",
+      "description": "Register now and start receiving tasks or searching for trusted lawyers"
+    },
+    "footer": {
+      "description": "The premier platform connecting Egyptian lawyers and facilitating cooperation between them",
+      "quickLinks": "Quick Links",
+      "support": "Support",
+      "contact": "Contact Us",
+      "helpCenter": "Help Center",
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy Policy",
+      "contactUs": "Contact Us",
+      "copyright": "All rights reserved"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "subtitle": "Login to access your account",
+      "email": "Email",
+      "emailPlaceholder": "lawyer@example.com",
+      "password": "Password",
+      "forgotPassword": "Forgot password?",
+      "submit": "Login",
+      "submitting": "Logging in...",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Register new membership",
+      "backToHome": "Back to Home",
+      "success": "Login successful",
+      "failed": "Login failed"
+    },
+    "register": {
+      "title": "Create New Account",
+      "subtitle": "Register now to join the Lawyers Network",
+      "name": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "submit": "Create Account",
+      "submitting": "Creating account...",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Login",
+      "success": "Registration successful",
+      "failed": "Registration failed",
+      "passwordMismatch": "Password and confirm password do not match",
+      "passwordTooShort": "Password must be at least 6 characters",
+      "personalInfo": "Personal Information",
+      "professionalInfo": "Professional Information",
+      "whatsappNumber": "WhatsApp Number",
+      "syndicateCardNumber": "Syndicate Registration Number",
+      "professionalTitle": "Professional Title",
+      "specialization": "Specialization",
+      "specializationOptional": "(optional)",
+      "noteTitle": "Important Note:",
+      "noteDescription": "Your data will be reviewed and the syndicate registration number will be verified before your account is activated.",
+      "registerTitle": "Register New Lawyer Membership",
+      "registerSubtitle": "Join the Egyptian Lawyers Network and start receiving tasks",
+      "backToHome": "Back to Home"
+    }
+  },
+  "tasks": {
+    "title": "Tasks",
+    "createNew": "Create New Task",
+    "createTitle": "Create New Task",
+    "createDescription": "Fill in the task details accurately for easy execution",
+    "form": {
+      "taskTitle": "Task Title",
+      "taskTitlePlaceholder": "Example: Submit memo in case...",
+      "description": "Task Description",
+      "descriptionPlaceholder": "Write task details here...",
+      "governorate": "Governorate",
+      "city": "City",
+      "court": "Court",
+      "taskType": "Task Type",
+      "deadline": "Deadline",
+      "budget": "Budget",
+      "budgetPlaceholder": "Example: 500 or open for negotiation",
+      "deliveryMethod": "Delivery Method",
+      "deliveryMethodPlaceholder": "Example: PDF photo + receipt",
+      "isUrgent": "Urgent Task"
+    },
+    "filters": {
+      "title": "Filter Tasks",
+      "city": "City",
+      "court": "Court",
+      "taskType": "Task Type",
+      "urgency": "Urgency",
+      "allCities": "All Cities",
+      "allCourts": "All Courts",
+      "allTypes": "All Types",
+      "all": "All",
+      "urgentOnly": "Urgent Only"
+    },
+    "list": {
+      "noTasks": "No tasks available",
+      "loginToCreate": "Login to create a task",
+      "createFirst": "Create First Task",
+      "loginToCreateButton": "Login to create",
+      "bids": "Bid",
+      "urgent": "Urgent",
+      "expiringSoon": "Expiring Soon",
+      "viewDetails": "View Details",
+      "submitBid": "Submit Bid",
+      "alreadyApplied": "Already Applied",
+      "bidAccepted": "Bid Accepted",
+      "bidRejected": "Bid Rejected"
+    },
+    "types": {
+      "submit_memo": "Submit Memo",
+      "extract_certificate": "Extract Certificate",
+      "follow_announcement": "Follow Announcement",
+      "file_case": "File Case",
+      "copy_file": "Copy File",
+      "receive_judgment": "Receive Judgment",
+      "execution_followup": "Execution Follow-up",
+      "other": "Other"
+    }
+  },
+  "taskDetail": {
+    "title": "Task Details",
+    "owner": "Task Owner",
+    "lawyer": "Lawyer",
+    "status": "Status",
+    "budget": "Budget",
+    "deadline": "Deadline",
+    "deliveryMethod": "Delivery Method",
+    "description": "Description",
+    "location": "Location",
+    "type": "Type",
+    "createdAt": "Created At",
+    "bids": "Bids",
+    "noBids": "No bids yet",
+    "makeBid": "Submit Bid",
+    "bidForm": {
+      "price": "Price",
+      "notes": "Notes",
+      "submit": "Submit Bid"
+    },
+    "messages": "Messages",
+    "sendMessage": "Send Message",
+    "complete": "Complete Task",
+    "deliver": "Deliver Work"
+  },
+  "profile": {
+    "title": "Profile",
+    "personalInfo": "Personal Information",
+    "professionalInfo": "Professional Information",
+    "accountSettings": "Account Settings",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone Number",
+    "whatsappNumber": "WhatsApp Number",
+    "syndicateCardNumber": "Syndicate Registration Number",
+    "professionalTitle": "Professional Title",
+    "specialization": "Specialization",
+    "bio": "Bio",
+    "workingHours": "Working Hours",
+    "save": "Save Changes",
+    "saving": "Saving...",
+    "success": "Saved successfully",
+    "error": "Failed to save",
+    "stats": {
+      "title": "Statistics",
+      "completedTasks": "Completed Tasks",
+      "inProgressTasks": "In Progress Tasks",
+      "averageRating": "Rating",
+      "totalReviews": "Total Reviews",
+      "completionRate": "Completion Rate",
+      "onTimeRate": "On-time Delivery Rate"
+    },
+    "verification": {
+      "title": "Verification Status",
+      "verified": "Verified",
+      "pending": "Pending",
+      "rejected": "Rejected",
+      "notVerified": "Not Verified"
+    },
+    "subscription": {
+      "title": "Subscription",
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "changePassword": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password"
+  }
+}
+

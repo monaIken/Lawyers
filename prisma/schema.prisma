@@ -1,0 +1,422 @@
+// Egyptian Lawyers Network - Database Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============ Core Models ============
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  phone     String?
+  role      String   @default("lawyer") // lawyer, admin
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lawyer   Lawyer?
+  tasks    Task[]
+  reviews  Review[]
+
+  @@index([role])
+}
+
+model Lawyer {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Professional Information
+  syndicateCardNumber String   @unique
+  professionalTitle   String?
+  specialization      String?
+  whatsappNumber      String
+
+  // Verification
+  isVerified      Boolean  @default(false)
+  verificationStatus String @default("pending") // pending, approved, rejected
+  cardImage       String?  // URL to uploaded syndicate card
+  rejectionReason String?
+
+  // Profile
+  profileImage       String?
+  bio                String?
+  availableCities    String?  // JSON array of city IDs
+  availableCourts    String?  // JSON array of court IDs
+  workingHours       String?
+  responseTime       String?  // fast, medium, slow
+
+  // Stats
+  tasksCompleted     Int      @default(0)
+  tasksInProgress    Int      @default(0)
+  averageRating      Float    @default(0)
+  totalReviews       Int      @default(0)
+  completionRate     Float    @default(0)
+  onTimeDeliveryRate Float    @default(0)
+
+  // Subscription
+  subscriptionType   String   @default("free") // free, pro
+  subscriptionExpiry DateTime?
+
+  // Account Status
+  isActive        Boolean   @default(true)
+  isSuspended     Boolean   @default(false)
+  suspensionReason String?
+  lastActiveAt    DateTime  @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  services    Service[]
+  bids        Bid[]
+  messages    TaskChat[]
+  reviews     Review[]
+  assignedTasks Task[] @relation("AssignedTasks")
+  badges      LawyerBadge[]
+
+  @@index([isVerified])
+  @@index([subscriptionType])
+  @@index([isActive])
+}
+
+// ============ Location Models ============
+
+model Governorate {
+  id        String   @id @default(cuid())
+  nameAr    String   // Arabic name
+  nameEn    String   // English name
+  isActive  Boolean  @default(true)
+  order     Int      @default(0)
+
+  cities    City[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+}
+
+model City {
+  id            String        @id @default(cuid())
+  governorateId String
+  governorate   Governorate   @relation(fields: [governorateId], references: [id])
+  nameAr        String
+  nameEn        String
+  isActive      Boolean       @default(true)
+  order         Int           @default(0)
+
+  courts   Court[]
+  tasks    Task[]
+
+  @@index([governorateId])
+  @@index([isActive])
+}
+
+model Court {
+  id        String   @id @default(cuid())
+  cityId    String
+  city      City     @relation(fields: [cityId], references: [id])
+  nameAr    String
+  nameEn    String
+  courtType String   // primary, appellate, family, economic, etc.
+  isActive  Boolean  @default(true)
+
+  tasks   Task[]
+
+  @@index([cityId])
+  @@index([isActive])
+}
+
+// ============ Task Models ============
+
+model Task {
+  id            String   @id @default(cuid())
+  title         String
+  description   String
+
+  // Location
+  governorateId String
+  cityId        String
+  courtId       String
+
+  city          City   @relation(fields: [cityId], references: [id])
+  court         Court  @relation(fields: [courtId], references: [id])
+
+  // Task Details
+  taskType      String  // submit_memo, extract_certificate, follow_announcement, file_case, copy_file, receive_judgment, etc.
+  deadline      DateTime?
+  isUrgent      Boolean @default(false)
+
+  // Pricing
+  budget        String? // specific number or "open for negotiation"
+  currency      String  @default("EGP")
+
+  // Delivery Requirements
+  deliveryMethod String? // PDF + receipt, scanned documents, etc.
+
+  // Status
+  status        String   @default("open") // open, in_progress, completed, cancelled, disputed
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Owner
+  ownerId       String
+  owner         User     @relation(fields: [ownerId], references: [id])
+
+  // Selected Bid (if any)
+  selectedBidId String?  @unique
+  selectedBid   Bid?     @relation("SelectedBid", fields: [selectedBidId], references: [id])
+
+  // Assigned Lawyer (if any)
+  assignedLawyerId String?
+  assignedLawyer   Lawyer? @relation("AssignedTasks", fields: [assignedLawyerId], references: [id])
+
+  // Delivery
+  deliveredAt   DateTime?
+  completedAt   DateTime?
+  deliveryProof String?  // URL to proof document
+
+  // Relationships
+  documents     Document[]
+  bids          Bid[]   @relation("TaskBids")
+  messages      TaskChat[]
+  reviews       Review[]
+
+  @@index([status])
+  @@index([cityId])
+  @@index([courtId])
+  @@index([isUrgent])
+  @@index([ownerId])
+  @@index([assignedLawyerId])
+}
+
+model Bid {
+  id          String   @id @default(cuid())
+  taskId      String
+  task        Task     @relation("TaskBids", fields: [taskId], references: [id], onDelete: Cascade)
+
+  lawyerId    String
+  lawyer      Lawyer   @relation(fields: [lawyerId], references: [id])
+
+  price       Float
+  currency    String   @default("EGP")
+  notes       String?
+  deliveryTime String? // e.g., "within 3 hours", "by tomorrow"
+
+  // Status
+  status      String   @default("pending") // pending, accepted, rejected, withdrawn
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  selectedInTasks Task[] @relation("SelectedBid")
+
+  @@index([taskId])
+  @@index([lawyerId])
+  @@index([status])
+}
+
+model TaskChat {
+  id        String   @id @default(cuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  lawyerId  String?
+  lawyer    Lawyer?  @relation(fields: [lawyerId], references: [id])
+
+  content   String
+  attachment String? // URL to attached file
+  attachmentType String? // image, pdf, document
+
+  isSystem  Boolean  @default(false) // System messages (e.g., "Task delivered")
+
+  createdAt DateTime @default(now())
+
+  @@index([taskId])
+  @@index([lawyerId])
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  fileName  String
+  fileUrl   String
+  fileSize  Int
+  fileType  String
+
+  uploadedAt DateTime @default(now())
+
+  @@index([taskId])
+}
+
+// ============ Review & Rating Models ============
+
+model Review {
+  id        String   @id @default(cuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id])
+
+  reviewerId String
+  reviewer   User     @relation(fields: [reviewerId], references: [id])
+
+  lawyerId   String
+  lawyer     Lawyer   @relation(fields: [lawyerId], references: [id])
+
+  rating     Float    // 1-5
+  complianceRating Float // 1-5: commitment to agreement
+  speedRating     Float // 1-5: delivery speed
+  accuracyRating  Float // 1-5: work quality
+
+  comment    String?
+  isPublic   Boolean  @default(true)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([taskId])
+  @@index([lawyerId])
+}
+
+// ============ Service Models ============
+
+model Service {
+  id          String   @id @default(cuid())
+  lawyerId    String
+  lawyer      Lawyer   @relation(fields: [lawyerId], references: [id])
+
+  title       String
+  description String
+  priceFrom   Float?
+  priceTo     Float?
+
+  cities      String   // JSON array of city IDs
+  courts      String   // JSON array of court IDs
+
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([lawyerId])
+  @@index([isActive])
+}
+
+model ServicePackage {
+  id          String   @id @default(cuid())
+  title       String
+  titleAr     String
+  description String
+  descriptionAr String
+  basePrice   Float
+  icon        String?
+
+  taskType    String  // matches task types
+  isActive    Boolean @default(true)
+  order       Int     @default(0)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive])
+}
+
+// ============ Badge & Achievement Models ============
+
+model Badge {
+  id          String   @id @default(cuid())
+  name        String
+  nameAr      String
+  description String
+  descriptionAr String
+  icon        String?
+  color       String?
+
+  criteria    String   // JSON: conditions to earn badge
+  order       Int      @default(0)
+
+  lawyerBadges LawyerBadge[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}
+
+model LawyerBadge {
+  id        String   @id @default(cuid())
+  lawyerId  String
+  lawyer    Lawyer   @relation(fields: [lawyerId], references: [id])
+
+  badgeId   String
+  badge     Badge    @relation(fields: [badgeId], references: [id])
+
+  earnedAt  DateTime @default(now())
+
+  @@unique([lawyerId, badgeId])
+  @@index([lawyerId])
+}
+
+// ============ Notification Model ============
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  titleAr   String
+  message   String
+  messageAr String
+  type      String   // task, bid, chat, system
+  actionUrl String?
+
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([isRead])
+}
+
+// ============ Library & Templates ============
+
+model LegalTemplate {
+  id          String   @id @default(cuid())
+  title       String
+  titleAr     String
+  description String
+  descriptionAr String
+  content     String   // The template content
+  category    String   // power_of_attorney, notice, appeal, etc.
+
+  isPublic    Boolean  @default(true)
+  downloads   Int      @default(0)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+  @@index([isPublic])
+}
+
+model LegalGuide {
+  id          String   @id @default(cuid())
+  title       String
+  titleAr     String
+  content     String
+  contentAr   String
+  category    String   // procedures, court_info, etc.
+
+  courtId     String?
+
+  isPublished Boolean  @default(true)
+  views       Int      @default(0)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+  @@index([isPublished])
+}

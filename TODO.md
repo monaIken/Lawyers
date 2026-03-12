@@ -1,11 +1,10 @@
-# Profile Page Implementation TODO
+# Vercel Public Deployment TODO
 
-## Steps:
-- [x] 1. Create API endpoint: /api/auth/me/route.ts (GET - fetch current user)
-- [x] 2. Create API endpoint: /api/auth/me/route.ts (PUT - update user profile)
-- [x] 3. Add translations for profile in ar.json and en.json
-- [x] 4. Create profile page: /profile/page.tsx
-- [x] 5. Add profile navigation link in header (page.tsx)
-
-## Status: Completed
-
+## [ ] 1. Verify Git repo & push latest changes
+## [ ] 2. Install dependencies & build test
+## [ ] 3. Install Vercel CLI (`npm i -g vercel`)
+## [ ] 4. Get current DATABASE_URL from .env
+## [ ] 5. Run `vercel login` & `vercel` (set env vars)
+## [ ] 6. Deploy to production (`vercel --prod`)
+## [ ] 7. Test public URL: login/register access
+## [ ] 8. Mark complete
